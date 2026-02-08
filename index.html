@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Quotation System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <div class="dashboard-container no-print">
+        <h2>Quotation Dashboard</h2>
+        <div class="stats">
+            <button onclick="showNewForm()" class="btn-new">Create New Quotation</button>
+            <input type="text" id="searchBox" placeholder="Search by Company..." onkeyup="filterQuotations()">
+        </div>
+    </div>
+
+    <div id="quotation-app" class="quotation-box">
+        <div class="letterhead-container">
+            <img src="Letterhead.png" alt="Company Letterhead" class="letterhead-img">
+        </div>
+
+        <div class="quotation-header">
+            <div class="left">
+                <p><strong>Quotation No:</strong> <span id="q-number">Auto-Generating...</span></p>
+                <p><strong>Date:</strong> <input type="date" id="q-date"></p>
+            </div>
+            <div class="right">
+                <select id="q-status">
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="recipient-info">
+            <textarea id="company-info" placeholder="Recipient: Company Name & Address"></textarea>
+            <input type="text" id="subject" placeholder="Subject: e.g. Quotation for IT Services">
+        </div>
+
+        <table id="product-table">
+            <thead>
+                <tr>
+                    <th>Description</th>
+                    <th width="10%">Qty</th>
+                    <th width="15%">Unit Price</th>
+                    <th width="15%">Total</th>
+                    <th class="no-print">Action</th>
+                </tr>
+            </thead>
+            <tbody id="item-list">
+                </tbody>
+        </table>
+        <button onclick="addRow()" class="btn-add no-print">+ Add Item</button>
+
+        <div class="footer-section">
+            <div class="totals">
+                <p>Sub Total: <span id="sub-total">0.00</span></p>
+                <div class="vat-area">
+                    VAT: 
+                    <select id="vat-select" onchange="calculateGrandTotal()">
+                        <option value="0">VAT Exempted (SRO 188)</option>
+                        <option value="5">VAT 5%</option>
+                        <option value="10">VAT 10%</option>
+                        <option value="15">VAT 15%</option>
+                    </select>
+                </div>
+                <h3 class="grand-total-text">Grand Total: <span id="grand-total">0.00</span></h3>
+            </div>
+            <div class="inward-section">
+                <p><strong>Inward:</strong> <span id="inward-text">Zero Taka Only</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="controls no-print">
+        <button id="save-btn" onclick="saveToFirebase()">Save Quotation</button>
+        <button id="print-btn" onclick="window.print()">Print / Save PDF</button>
+        <button id="update-btn" style="display:none;" onclick="updateFirebase()">Update</button>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
